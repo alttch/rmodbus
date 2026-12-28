@@ -89,8 +89,8 @@ pub enum ModbusErrorCode {
     SlaveDeviceBusy = 0x06,
     NegativeAcknowledge = 0x07,
     MemoryParityError = 0x08,
-    GatewayPathUnavailable = 0x09,
-    GatewayTargetFailed = 0x0A,
+    GatewayPathUnavailable = 0x0A,
+    GatewayTargetFailed = 0x0B,
     InvalidCrc = 0x15,
 }
 
@@ -107,8 +107,8 @@ impl TryFrom<u8> for ModbusErrorCode {
             0x06 => Ok(ModbusErrorCode::SlaveDeviceBusy),
             0x07 => Ok(ModbusErrorCode::NegativeAcknowledge),
             0x08 => Ok(ModbusErrorCode::MemoryParityError),
-            0x09 => Ok(ModbusErrorCode::GatewayPathUnavailable),
-            0x0A => Ok(ModbusErrorCode::GatewayTargetFailed),
+            0x0A => Ok(ModbusErrorCode::GatewayPathUnavailable),
+            0x0B => Ok(ModbusErrorCode::GatewayTargetFailed),
             _ => Err(crate::ErrorKind::UnknownError),
         }
     }
