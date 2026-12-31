@@ -2,59 +2,106 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches:
+      - master
   pull_request:
-
-permissions:
-  contents: read
 
 jobs:
   test:
+    name: Compile and Test (std)
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [std, "heapless,fixedvec"]
     steps:
-      - uses: actions/checkout@v4
-      - name: Test protocol selections, including legacy builds
-        env:
-          PROFILE: ${{ matrix.profile }}
-        run: |
-          for protocols in "" rtu ascii tcpudp rtu,ascii rtu,tcpudp ascii,tcpudp rtu,ascii,tcpudp; do
-            cargo test --no-default-features --features "$PROFILE${protocols:+,$protocols}" -- --test-threads=1
-          done
+      - name: Checkout sources
+        uses: actions/checkout@v2
 
-  defaults:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo test -- --test-threads=1
-      - run: cargo test --all-features -- --test-threads=1
+      - name: Install stable rust toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
 
-  quality:
+      - name: Run cargo test
+        uses: actions-rs/cargo@v1
+        with:
+          command: test
+          args: --all-features -- --test-threads=1 --nocapture
+
+  build_nostd:
+    name: Compile (no_std)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: rustup component add clippy rustfmt
-      - run: cargo fmt --all --check
-      - name: Clippy
-        run: >
-          cargo clippy
-          --all-targets -- -D warnings -W clippy::all -W clippy::pedantic
-          -A clippy::used-underscore-binding
-          -A clippy::doc_markdown
-          -A clippy::needless_pass_by_value
-          -A clippy::must_use_candidate
-          -A clippy::return_self_not_must_use
-          -A clippy::missing_errors_doc
-          -A clippy::single_match
-          -A clippy::uninlined_format_args
-          -A clippy::no_effect_underscore_binding
-          -A clippy::large_futures
-          -A clippy::precedence
-          -A clippy::manual_div_ceil
-          -A clippy::non_std_lazy_statics
-          -A clippy::manual_slice_fill
-          -A clippy::needless-doctest-main
-          -A clippy::struct-field-names
+      - name: Checkout sources
+        uses: actions/checkout@v2
+
+      - name: Install stable rust toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+
+      - name: Run cargo test
+        uses: actions-rs/cargo@v1
+        with:
+          command: test
+          args: tests --no-default-features --features heapless,fixedvec -- --test-threads=1 --nocapture
+
+  rustfmt:
+    name: Rustfmt
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v2
+
+      - name: Install stable toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+          components: rustfmt
+
+      - name: Run cargo fmt
+        uses: actions-rs/cargo@v1
+        with:
+          command: fmt
+          args: --all --check
+
+  clippy:
+    name: clippy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v2
+
+      - name: Install stable toolchain
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+          override: true
+          components: clippy
+
+      - name: Run cargo clippy
+        uses: actions-rs/cargo@v1
+        with:
+          command: clippy
+          args: |
+            --all-targets -- -D warnings -W clippy::all -W clippy::pedantic
+            -A clippy::used-underscore-binding
+            -A clippy::doc_markdown
+            -A clippy::needless_pass_by_value
+            -A clippy::must_use_candidate
+            -A clippy::return_self_not_must_use
+            -A clippy::missing_errors_doc
+            -A clippy::single_match
+            -A clippy::uninlined_format_args
+            -A clippy::no_effect_underscore_binding
+            -A clippy::large_futures
+            -A clippy::precedence
+            -A clippy::manual_div_ceil
+            -A clippy::non_std_lazy_statics
+            -A clippy::manual_slice_fill
+            -A clippy::needless-doctest-main
+            -A clippy::struct-field-names

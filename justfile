@@ -24,3 +24,13 @@ pub: doc test publish-cargo-crate tag
 
 publish-cargo-crate:
 	cargo publish
+
+# Test every protocol subset, including legacy builds with no transport flags.
+test-protocols:
+    #!/bin/sh
+    set -eu
+    for profile in std heapless,fixedvec; do
+        for protocols in "" rtu ascii tcpudp rtu,ascii rtu,tcpudp ascii,tcpudp rtu,ascii,tcpudp; do
+            cargo test --no-default-features --features "$profile${protocols:+,$protocols}" -- --test-threads=1
+        done
+    done
