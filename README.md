@@ -348,9 +348,10 @@ before calling `guess_response_frame_len` to learn the full frame length. See
 
 ## About the authors
 
-[Bohemia Automation](https://www.bohemia-automation.com) /
-[Altertech](https://www.altertech.com) is a group of companies with 15+ years
-of experience in the enterprise automation and industrial IoT. Our setups
-include power plants, factories and urban infrastructure. Largest of them have
-1M+ sensors and controlled devices and the bar raises higher and higher every
-day.
+[Velor Technologies](https://velortechnologies.com/) is a Texas-based
+engineering company specialising in IoT, robotics and AI.
+
+We build systems for power plants, factories and urban infrastructure.
+Our largest deployments connect over a million sensors and controlled
+devices, and that number keeps growing.
+
