@@ -291,27 +291,19 @@ impl<const C: usize, const D: usize, const I: usize, const H: usize> ModbusStora
     }
 
     pub fn clear_coils(&mut self) {
-        for i in 0..C {
-            self.coils[i] = false;
-        }
+        self.coils.fill(false);
     }
 
     pub fn clear_discretes(&mut self) {
-        for i in 0..D {
-            self.discretes[i] = false;
-        }
+        self.discretes.fill(false);
     }
 
     pub fn clear_inputs(&mut self) {
-        for i in 0..I {
-            self.inputs[i] = 0;
-        }
+        self.inputs.fill(0);
     }
 
     pub fn clear_holdings(&mut self) {
-        for i in 0..H {
-            self.holdings[i] = 0;
-        }
+        self.holdings.fill(0);
     }
 }
 

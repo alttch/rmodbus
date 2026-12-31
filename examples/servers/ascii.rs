@@ -24,7 +24,7 @@ pub fn asciiserver(unit: u8, port: &str) {
     })
     .unwrap();
     // Keep compatibility with Rust versions before Duration::from_hours.
-    #[allow(clippy::duration_suboptimal_units)]
+    #[allow(unknown_lints, clippy::duration_suboptimal_units)]
     port.set_timeout(Duration::from_secs(3600)).unwrap();
     loop {
         let mut asciibuf = [0; 1024];
