@@ -37,6 +37,8 @@ I/O](https://docs.rs/roboplc/latest/roboplc/io/modbus/index.html) modules.
 Here is an example of a simple TCP blocking server:
 
 ```rust
+# #[cfg(all(feature = "std", proto_tcpudp))]
+# {
 use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::thread;
@@ -90,6 +92,7 @@ pub fn tcpserver(unit: u8, listen: &str) {
         });
     }
 }
+# }
 ```
 
 There are also examples for Serial-RTU, Serial-ASCII and UDP in *examples*
@@ -215,6 +218,20 @@ For `no_std`, set the dependency as:
 rmodbus = { version = "*", default-features = false }
 ```
 
+## Protocol selection
+
+The default features are `std`, `rtu`, `ascii` and `tcpudp` (TCP and UDP).
+With defaults disabled, selecting **no protocol** keeps all three available
+for compatibility. Select one or more protocols to compile only those transports.
+For example, for RTU only with the standard library:
+
+```toml
+rmodbus = { version = "*", default-features = false, features = ["std", "rtu"] }
+```
+
+Omit `std` for embedded builds. Cargo combines features across dependencies;
+another dependency enabling defaults can bring all three protocols back.
+
 ## Small storage
 
 The full Modbus storage has 10000 registers of each type, which requires 60000
@@ -276,6 +293,8 @@ any source and with any required way.
 TCP client Example:
 
 ```rust,no_run
+# #[cfg(all(feature = "std", proto_tcpudp))]
+# {
 use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
@@ -335,6 +354,7 @@ mreq.parse_bool(&response, &mut data).unwrap();
 for i in 0..data.len() {
     println!("{} {}", i, data[i]);
 }
+# }
 ```
 
 For RTU clients the read pattern is slightly different: read the first 2 bytes
