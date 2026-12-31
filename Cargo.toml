@@ -1,10 +1,10 @@
 [package]
 name = "rmodbus"
 version = "0.13.0"
-authors = ["Serhij S. <div@altertech.com>"]
+authors = ["Serhij S. <s@g5.is>"]
 edition = "2021"
 license = "Apache-2.0"
-repository = "https://github.com/alttch/rmodbus"
+repository = "https://github.com/velortechnologies/rmodbus"
 description = "Fast and platform-independent Modbus server framework"
 readme = "README.md"
 keywords = ["modbus", "server", "hardware", "nostd"]

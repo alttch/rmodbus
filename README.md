@@ -2,8 +2,8 @@
   rmodbus - Modbus for Rust
   <a href="https://crates.io/crates/rmodbus"><img alt="crates.io page" src="https://img.shields.io/crates/v/rmodbus.svg"></img></a>
   <a href="https://docs.rs/rmodbus"><img alt="docs.rs page" src="https://docs.rs/rmodbus/badge.svg"></img></a>
-  <a href="https://github.com/alttch/rmodbus/actions/workflows/ci.yml">
-    <img alt="GitHub Actions CI" src="https://github.com/alttch/rmodbus/actions/workflows/ci.yml/badge.svg"></img>
+  <a href="https://github.com/velortechnologies/rmodbus/actions/workflows/ci.yml">
+    <img alt="GitHub Actions CI" src="https://github.com/velortechnologies/rmodbus/actions/workflows/ci.yml/badge.svg"></img>
   </a>
 </h2>
 
@@ -94,7 +94,7 @@ pub fn tcpserver(unit: u8, listen: &str) {
 
 There are also examples for Serial-RTU, Serial-ASCII and UDP in *examples*
 folder (if you're reading this text somewhere else, visit [rmodbus project
-repository](https://github.com/alttch/rmodbus).
+repository](https://github.com/velortechnologies/rmodbus).
 
 Launch the examples as:
 
