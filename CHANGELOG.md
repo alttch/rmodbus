@@ -1,5 +1,16 @@
 ## Changelog
 
+### v0.14.0
+
+* Select transports with `rtu`, `ascii` and `tcpudp` (#57). Defaults include
+  all three and `std`. With defaults disabled, selecting no transport keeps
+  all three available for existing `no_std` users.
+* Reject read responses whose byte count differs from the payload length (#60).
+* Avoid underflow when parsing short register responses (#61).
+* Correct gateway exceptions: path unavailable is `0x0A`, target failed
+  to respond is `0x0B` (#63).
+* Pin the development toolchain to Rust 1.95.0.
+
 ### v0.13.0
 
 * Server broadcast units now default to `[0]` instead of `[0, 255]`. Unit 255
