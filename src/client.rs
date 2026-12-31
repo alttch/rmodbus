@@ -1021,12 +1021,12 @@ mod tests {
         let mut req = ModbusRequest::new(1, ModbusProto::Rtu);
         req.generate_get_holdings(0, 1, &mut Vec::new()).unwrap();
         let response = rtu_reply(&req, &[]);
-        let mut u16s: Vec<u16> = Vec::new();
+        let mut u16s: Vec<u16> = vec![42];
         req.parse_u16(&response, &mut u16s).unwrap();
-        assert!(u16s.is_empty());
-        let mut i16s: Vec<i16> = Vec::new();
+        assert_eq!(u16s, [42]);
+        let mut i16s: Vec<i16> = vec![42];
         req.parse_i16(&response, &mut i16s).unwrap();
-        assert!(i16s.is_empty());
+        assert_eq!(i16s, [42]);
     }
 
     #[test]
@@ -1035,14 +1035,14 @@ mod tests {
         req.generate_get_holdings(0, 2, &mut Vec::new()).unwrap();
         for data in [&[][..], &[0x12, 0x34][..]] {
             let response = rtu_reply(&req, data);
-            let mut values: Vec<u32> = Vec::new();
+            let mut values: Vec<u32> = vec![42];
             req.parse_u32_be(&response, &mut values).unwrap();
             req.parse_u32_le(&response, &mut values).unwrap();
-            assert!(values.is_empty());
-            let mut floats: Vec<f32> = Vec::new();
+            assert_eq!(values, [42]);
+            let mut floats: Vec<f32> = vec![42.0];
             req.parse_f32_be(&response, &mut floats).unwrap();
             req.parse_f32_le(&response, &mut floats).unwrap();
-            assert!(floats.is_empty());
+            assert_eq!(floats, [42.0]);
         }
     }
 }
