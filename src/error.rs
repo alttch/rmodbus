@@ -38,8 +38,8 @@ impl ErrorKind {
             0x06 => ErrorKind::SlaveDeviceBusy,
             0x07 => ErrorKind::NegativeAcknowledge,
             0x08 => ErrorKind::MemoryParityError,
-            0x09 => ErrorKind::GatewayPathUnavailable,
-            0x10 => ErrorKind::GatewayTargetFailed,
+            0x0A => ErrorKind::GatewayPathUnavailable,
+            0x0B => ErrorKind::GatewayTargetFailed,
             _ => ErrorKind::UnknownError,
         }
     }
@@ -121,3 +121,74 @@ impl From<TryFromIntError> for ErrorKind {
 }
 
 impl core::error::Error for ErrorKind {}
+
+#[cfg(test)]
+mod tests {
+    use super::ErrorKind;
+    use crate::consts::ModbusErrorCode;
+
+    #[test]
+    fn test_modbus_error_codes() {
+        for (code, kind, error_code) in [
+            (
+                0x01,
+                ErrorKind::IllegalFunction,
+                ModbusErrorCode::IllegalFunction,
+            ),
+            (
+                0x02,
+                ErrorKind::IllegalDataAddress,
+                ModbusErrorCode::IllegalDataAddress,
+            ),
+            (
+                0x03,
+                ErrorKind::IllegalDataValue,
+                ModbusErrorCode::IllegalDataValue,
+            ),
+            (
+                0x04,
+                ErrorKind::SlaveDeviceFailure,
+                ModbusErrorCode::SlaveDeviceFailure,
+            ),
+            (0x05, ErrorKind::Acknowledge, ModbusErrorCode::Acknowledge),
+            (
+                0x06,
+                ErrorKind::SlaveDeviceBusy,
+                ModbusErrorCode::SlaveDeviceBusy,
+            ),
+            (
+                0x07,
+                ErrorKind::NegativeAcknowledge,
+                ModbusErrorCode::NegativeAcknowledge,
+            ),
+            (
+                0x08,
+                ErrorKind::MemoryParityError,
+                ModbusErrorCode::MemoryParityError,
+            ),
+            (
+                0x0A,
+                ErrorKind::GatewayPathUnavailable,
+                ModbusErrorCode::GatewayPathUnavailable,
+            ),
+            (
+                0x0B,
+                ErrorKind::GatewayTargetFailed,
+                ModbusErrorCode::GatewayTargetFailed,
+            ),
+        ] {
+            assert_eq!(ErrorKind::from_modbus_error(code), kind);
+            assert_eq!(kind.to_modbus_error(), Ok(error_code));
+            assert_eq!(ModbusErrorCode::try_from(code), Ok(error_code));
+            assert_eq!(error_code.byte(), code);
+        }
+        // not defined by the Modbus specification
+        for code in [0x09, 0x10] {
+            assert_eq!(ErrorKind::from_modbus_error(code), ErrorKind::UnknownError);
+            assert_eq!(
+                ModbusErrorCode::try_from(code),
+                Err(ErrorKind::UnknownError)
+            );
+        }
+    }
+}
